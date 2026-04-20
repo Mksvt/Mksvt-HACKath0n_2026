@@ -1,0 +1,61 @@
+logging:
+  level: INFO
+
+frame:
+  convention: ENU
+
+timestamp:
+  resample_hz: 200.0
+  timeline_mode: overlap
+  interpolation_limit_s: 0.03
+  max_gap_s: 0.25
+
+filters:
+  imu_lowpass_hz: 45.0
+  baro_lowpass_hz: 1.0
+  butterworth_order: 2
+  hampel_window: 11
+  outlier_sigma: 6.0
+
+stationary:
+  initial_alignment_s: 2.0
+  accel_norm_threshold_mps2: 0.30
+  gyro_norm_threshold_rps: 0.04
+  min_duration_s: 0.15
+
+imu_fusion:
+  mode: weighted_mean
+  weights:
+    '0': 1.0
+    '1': 1.0
+    '2': 1.0
+
+baro_fusion:
+  mode: weighted_mean
+  weights:
+    '0': 1.0
+    '1': 1.0
+  smoothing_alpha: 0.25
+  max_disagreement_m: 6.0
+  sea_level_pressure_pa: 101325.0
+
+navigation:
+  gravity_mps2: 9.80665
+  zupt_gain: 1.0
+  zaru_gain: 0.03
+  attitude_accel_gain: 0.18
+  attitude_accel_gate_mps2: 1.5
+  acc_bias_adapt_gain: 0.02
+  enable_zaru: true
+
+ekf:
+  q_z: 0.05
+  q_vz: 0.6
+  q_ba: 0.002
+  r_baro: 2.0
+
+output:
+  save_plots: true
+  save_plotly_html: false
+  save_diagnostics: true
+  run_report_name: run_report.md

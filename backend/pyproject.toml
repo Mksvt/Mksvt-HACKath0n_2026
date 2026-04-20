@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ins-baro-nav-mvp"
+version = "0.1.0"
+description = "GPS-denied INS + barometer trajectory reconstruction MVP"
+readme = { file = "../README.md", content-type = "text/markdown" }
+requires-python = ">=3.11"
+authors = [
+  {name = "Navigation MVP"}
+]
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.1",
+  "scipy>=1.11",
+  "matplotlib>=3.8",
+  "plotly>=5.18",
+  "pydantic>=2.5",
+  "pyyaml>=6.0",
+  "pymavlink>=2.4"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+ins-nav = "src.main:main"
+
+[tool.setuptools]
+packages = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

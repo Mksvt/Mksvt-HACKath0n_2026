@@ -1,0 +1,36 @@
+# Parsed dumps (too large for GitHub; regenerate locally)
+test_1_bin_output.txt
+*_bin_output.txt
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.matplotlib-cache/
+.DS_Store
+
+# FastAPI INS service: uploads, per-run CSV/JSON, plots (regenerate locally)
+backend/ins_backend/outputs/
+
+# Legacy / explicit run artifact names anywhere under backend outputs
+**/outputs/runs/**/summary.json
+**/outputs/runs/**/trajectory.csv
+**/outputs/runs/**/trajectory_aligned.csv
+**/outputs/runs/**/gps_truth.csv
+
+# Dataset scratch
+backend/data/processed/*
+backend/data/outputs/*
+!backend/data/processed/.gitkeep
+!backend/data/outputs/.gitkeep
+
+*.BIN
+*.bin
